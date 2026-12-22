@@ -1,0 +1,34 @@
+﻿services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: postgres_leidobem
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: admin_pdi
+      POSTGRES_PASSWORD: senha_segura_pdi
+      POSTGRES_DB: auditoria_leidobem
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:latest
+    container_name: n8n_leidobem
+    restart: unless-stopped
+    ports:
+      - "5678:5678"
+    environment:
+      - N8N_HOST=localhost
+      - N8N_PORT=5678
+      - N8N_PROTOCOL=http
+      - WEBHOOK_URL=http://localhost:5678/
+      - GENERIC_TIMEZONE=America/Sao_Paulo
+    volumes:
+      - n8n_data:/home/node/.n8n
+    depends_on:
+      - postgres
+
+volumes:
+  postgres_data:
+  n8n_data:

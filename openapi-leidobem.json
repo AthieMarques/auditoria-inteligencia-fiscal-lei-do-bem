@@ -1,0 +1,83 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "API Consultoria Lei do Bem",
+    "description": "Sistema de triagem de projetos PD&I e auditoria de notas fiscais (MCTI / Lei 11.196/05).",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://trycloudflare.com"
+    }
+  ],
+  "security": [
+    {
+      "ApiKeyAuth": []
+    }
+  ],
+  "paths": {
+    "/webhook/triagem-lei-do-bem": {
+      "post": {
+        "operationId": "AvaliarProjetoPDI",
+        "summary": "Avalia e classifica um projeto de TI segundo os critérios da Lei do Bem e Manual de Frascati.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["nome_projeto", "descricao_tecnica"],
+                "properties": {
+                  "nome_projeto": { "type": "string", "description": "Nome do projeto de TI" },
+                  "descricao_tecnica": { "type": "string", "description": "Escopo técnico, desafios e incertezas tecnológicas" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Parecer técnico gerado e protocolo salvo no banco SQL."
+          }
+        }
+      }
+    },
+    "/webhook/auditoria-nf": {
+      "post": {
+        "operationId": "AuditarNotaFiscal",
+        "summary": "Audita uma nota fiscal de despesa para verificar elegibilidade ou glosa na Lei do Bem.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["numero_nf", "valor", "descricao_item"],
+                "properties": {
+                  "numero_nf": { "type": "string", "description": "Número da Nota Fiscal" },
+                  "cnpj_fornecedor": { "type": "string", "description": "CNPJ do fornecedor" },
+                  "valor": { "type": "number", "description": "Valor total da nota em reais" },
+                  "descricao_item": { "type": "string", "description": "Descrição do serviço ou material adquirido" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Resultado da auditoria fiscal e protocolo salvo no banco SQL."
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "ApiKeyAuth": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key"
+      }
+    }
+  }
+}
