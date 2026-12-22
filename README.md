@@ -2,7 +2,7 @@
 
 > **Ecossistema ponta a ponta de Inteligência Artificial Agêntica, Automação de Processos (n8n + MCP), Engenharia de Dados (Python ETL + PostgreSQL) e Business Intelligence (Power BI) aplicado à gestão de incentivos fiscais de PD&I.**
 
-🎥 **[Assista à Demonstração Completa em Vídeo (2m40s) — Agente IA, n8n, Python ETL e Power BI]([https://drive.google.com/drive/u/0/search?q=auditoria](https://drive.google.com/file/d/1KrOpufIWzkSSQWFJ8mQY8Mnx1seT_lrN/view?usp=sharing))**
+🎥 **[Assista à Demonstração Completa em Vídeo (2m40s) — Agente IA, n8n, Python ETL e Power BI](https://drive.google.com/file/d/1KrOpufIWzkSSQWFJ8mQY8Mnx1seT_lrN/view?usp=drive_link)**
 
 ![Dashboard Executivo Power BI](docs/dashboard_powerbi.png)
 
